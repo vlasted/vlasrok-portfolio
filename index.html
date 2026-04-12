@@ -128,16 +128,25 @@
     .strip {
       position: relative;
       display: flex;
-      flex-wrap: wrap;
+      flex-wrap: nowrap;
       gap: 0;
       border-bottom: 1px solid var(--line);
       background: #ffffff;
+      overflow-x: auto;
+      overflow-y: hidden;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
       animation: sectionReveal 1s var(--ease) both 0.16s;
+    }
+
+    .strip::-webkit-scrollbar {
+      display: none;
     }
 
     .strip span {
       display: block;
-      flex: 1 1 25%;
+      flex: 1 0 25%;
+      min-width: 180px;
       padding: 0 10px;
       height: 24px;
       line-height: 24px;
@@ -372,13 +381,14 @@
       }
 
       .strip {
-        display: flex;
-        flex-wrap: wrap;
+        flex-wrap: nowrap;
+        overflow-x: auto;
       }
 
       .strip span {
-        flex: 1 1 50%;
-        font-size: 0.95rem;
+        flex: 0 0 auto;
+        min-width: 150px;
+        font-size: 0.9rem;
       }
 
       .name-zone {
@@ -444,14 +454,14 @@
       </section>
 
       <div class="strip" aria-hidden="true">
-        <span>In maintenance</span>
-        <span>In maintenance</span>
-        <span>In maintenance</span>
-        <span>In maintenance</span>
+        <span>Art Direction</span>
+        <span>Branding</span>
+        <span>Strategy</span>
+        <span>Web Design</span>
       </div>
 
       <section class="name-zone">
-        <div class="name">Leninººººººººº</div>
+        <div class="name">Leninºººººººººº</div>
         <a class="social" href="#" aria-label="Social link">↗</a>
       </section>
 
