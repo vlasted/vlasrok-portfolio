@@ -218,6 +218,132 @@
     .bottom-space {
       min-height: calc(100vh - 88px - 308px - 24px - 210px);
       background: linear-gradient(180deg, rgba(255,255,255,0.01), transparent 36%);
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 24px 56px;
+    }
+
+    .contact-card {
+      width: min(460px, 100%);
+      min-height: 460px;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,0.025);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+      animation: fadeUp 1s var(--ease) both 0.42s;
+      transition: border-color 0.45s var(--ease), background 0.45s var(--ease), transform 0.45s var(--ease);
+    }
+
+    .contact-card:hover,
+    .contact-card:focus-within {
+      border-color: rgba(255,255,255,0.24);
+      background: rgba(255,255,255,0.04);
+      transform: translateY(-2px);
+    }
+
+    .contact-head {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .contact-kicker {
+      font-size: 0.74rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.42);
+      font-weight: 600;
+    }
+
+    .contact-title {
+      font-size: clamp(1.6rem, 2.2vw, 2rem);
+      line-height: 0.95;
+      letter-spacing: -0.05em;
+      font-weight: 600;
+    }
+
+    .contact-text {
+      color: rgba(255,255,255,0.56);
+      font-size: 0.95rem;
+      line-height: 1.6;
+      max-width: 34ch;
+    }
+
+    .contact-form {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .contact-form .bot-field {
+      display: none;
+    }
+
+    .field {
+      width: 100%;
+      border: 1px solid rgba(255,255,255,0.1);
+      background: rgba(255,255,255,0.02);
+      color: var(--text);
+      font: inherit;
+      padding: 14px 14px;
+      outline: none;
+      transition: border-color 0.35s var(--ease), background 0.35s var(--ease), transform 0.35s var(--ease);
+    }
+
+    .field::placeholder {
+      color: rgba(255,255,255,0.38);
+    }
+
+    .field:focus {
+      border-color: rgba(255,255,255,0.26);
+      background: rgba(255,255,255,0.04);
+      transform: translateY(-1px);
+    }
+
+    .field.message {
+      min-height: 132px;
+      resize: vertical;
+    }
+
+    .contact-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 4px;
+      flex-wrap: wrap;
+    }
+
+    .contact-note {
+      color: rgba(255,255,255,0.3);
+      font-size: 0.76rem;
+      letter-spacing: 0.03em;
+    }
+
+    .contact-button {
+      height: 44px;
+      padding: 0 18px;
+      border: 1px solid rgba(255,255,255,0.18);
+      background: #ffffff;
+      color: #050505;
+      font: inherit;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.35s var(--ease), background 0.35s var(--ease), opacity 0.35s var(--ease);
+      white-space: nowrap;
+    }
+
+    .contact-button:hover {
+      transform: translateY(-1px);
+      background: #ececec;
     }
 
     .floating-line {
@@ -413,7 +539,22 @@
       }
 
       .bottom-space {
-        min-height: 180px;
+        min-height: 220px;
+        padding: 20px 16px 28px;
+        align-items: center;
+      }
+
+      .contact-card {
+        min-height: auto;
+        padding: 18px;
+      }
+
+      .contact-actions {
+        align-items: stretch;
+      }
+
+      .contact-button {
+        width: 100%;
       }
 
       .cursor-glow {
@@ -454,10 +595,10 @@
       </section>
 
       <div class="strip" aria-hidden="true">
-        <span>In maintenance</span>
-        <span>In maintenance</span>
-        <span>In maintenance</span>
-        <span>In maintenance</span>
+        <span>Art Direction</span>
+        <span>Branding</span>
+        <span>Strategy</span>
+        <span>Web Design</span>
       </div>
 
       <section class="name-zone">
@@ -465,7 +606,29 @@
         <a class="social" href="#" aria-label="Social link">↗</a>
       </section>
 
-      <section class="bottom-space"></section>
+      <section class="bottom-space">
+        <div class="contact-card">
+          <div class="contact-head">
+            <span class="contact-kicker">Contact</span>
+          </div>
+
+          <form name="maintenance-contact" method="POST" data-netlify="true" netlify-honeypot="bot-field" class="contact-form">
+            <input type="hidden" name="form-name" value="maintenance-contact" />
+            <p class="bot-field">
+              <label>No rellenes esto <input name="bot-field" /></label>
+            </p>
+
+            <input class="field" type="text" name="name" placeholder="Nombre" required />
+            <input class="field" type="email" name="email" placeholder="Email" required />
+            <textarea class="field message" name="message" placeholder="Mensaje" required></textarea>
+
+            <div class="contact-actions">
+              <span class="contact-note">Contact</span>
+              <button class="contact-button" type="submit">Enviar</button>
+            </div>
+          </form>
+        </div>
+      </section>
 
       <div class="footer-note">Temporary landing page</div>
     </section>
@@ -481,3 +644,4 @@
   </script>
 </body>
 </html>
+<!DOCTYPE html>
